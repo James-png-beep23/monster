@@ -1,0 +1,8 @@
+<h2>Add Floor to <%= @apartment.name %></h2>
+
+<.form for={@changeset} phx-submit="save">
+  <.input field={@changeset[:number]} label="Floor Number" type="number" />
+  <.input field={@changeset[:description]} label="Description" type="text" />
+  <.button class="mt-4">Save Floor</.button>
+</.form>
+

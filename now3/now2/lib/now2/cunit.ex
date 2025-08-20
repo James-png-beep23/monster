@@ -1,0 +1,111 @@
+defmodule Now2.Cunit do
+  @moduledoc """
+  The Cunit context.
+  """
+
+  import Ecto.Query, warn: false
+  alias Now2.Repo
+
+  alias Now2.Cunit.Unit
+
+  @doc """
+  Returns the list of units.
+
+  ## Examples
+
+      iex> list_units()
+      [%Unit{}, ...]
+
+  """
+  def list_units do
+    Unit
+    |> Repo.all()
+    |> Repo.preload([:floor, :apartment]) # Preload the floor and its apartment
+  end
+
+  @doc """
+  Gets a single unit.
+
+  Raises `Ecto.NoResultsError` if the Unit does not exist.
+
+  ## Examples
+
+      iex> get_unit!(123)
+      %Unit{}
+
+      iex> get_unit!(456)
+      ** (Ecto.NoResultsError)
+
+  """
+  def get_unit!(id) do
+    Repo.get!(Unit, id)
+    |> Repo.preload([:floor, :apartment]) # Preload the floor and its apartment
+    # |> Repo.preload(:apartment) # Preload the floor and its apartment
+
+  end
+
+  @doc """
+  Creates a unit.
+
+  ## Examples
+
+      iex> create_unit(%{field: value})
+      {:ok, %Unit{}}
+
+      iex> create_unit(%{field: bad_value})
+      {:error, %Ecto.Changeset{}}
+
+  """
+  def create_unit(attrs \\ %{}) do
+    %Unit{}
+    |> Unit.changeset(attrs)
+    |> Repo.insert()
+  end
+
+  @doc """
+  Updates a unit.
+
+  ## Examples
+
+      iex> update_unit(unit, %{field: new_value})
+      {:ok, %Unit{}}
+
+      iex> update_unit(unit, %{field: bad_value})
+      {:error, %Ecto.Changeset{}}
+
+  """
+  def update_unit(%Unit{} = unit, attrs) do
+    unit
+    |> Unit.changeset(attrs)
+    |> Repo.update()
+  end
+
+  @doc """
+  Deletes a unit.
+
+  ## Examples
+
+      iex> delete_unit(unit)
+      {:ok, %Unit{}}
+
+      iex> delete_unit(unit)
+      {:error, %Ecto.Changeset{}}
+
+  """
+  def delete_unit(%Unit{} = unit) do
+    Repo.delete(unit)
+  end
+
+  @doc """
+  Returns an `%Ecto.Changeset{}` for tracking unit changes.
+
+  ## Examples
+
+      iex> change_unit(unit)
+      %Ecto.Changeset{data: %Unit{}}
+
+  """
+  def change_unit(%Unit{} = unit, attrs \\ %{}) do
+    Unit.changeset(unit, attrs)
+  end
+end

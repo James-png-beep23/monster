@@ -1,0 +1,47 @@
+<.header>
+  Listing Items
+  <:actions>
+    <.link patch={~p"/apartment/new"}>
+      <.button>New apartment</.button>
+    </.link>
+  </:actions>
+</.header>
+
+<.table
+  id="apartment"
+  rows={@streams.apartments}
+  row_click={fn {_id, apartment} -> JS.navigate(~p"/apartment/#{apartment.id}") end}
+>
+  <:col :let={{_id, apartment}} label="Name">{apartment.name}</:col>
+  <:col :let={{_id, apartment}} label="location">{apartment.location}</:col>
+  <%!-- <:col :let={{_id, apartment}} label="Status">{apartment.status}</:col> --%>
+  
+  <:action :let={{_id, apartment}}>
+    <div class="sr-only">
+      <.link navigate={~p"/apartment/#{apartment}"}>Show</.link>
+    </div>
+    <div>
+    <.link patch={~p"/apartment/#{apartment}/edit"}>Edit</.link>
+    </div>
+  </:action>
+  <:action :let={{id, apartment}}>
+    <.link
+      phx-click={JS.push("delete", value: %{id: apartment.id}) |> hide("##{id}")}
+      data-confirm="Are you sure?"
+    >
+      Delete
+    </.link>
+  </:action>
+</.table>
+
+<.modal :if={@live_action in [:new, :edit]} id="item-modal" show on_cancel={JS.patch(~p"/apartment")}>
+  <.live_component
+    module={LownWeb.ApartmentLive.FormComponent}
+    id={@apartment.id || :new}
+    title={@page_title}
+    action={@live_action}
+    apartment ={@apartment}
+    patch={~p"/apartment"}
+  />
+</.modal>
+

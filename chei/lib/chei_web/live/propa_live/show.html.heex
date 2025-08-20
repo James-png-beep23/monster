@@ -1,0 +1,46 @@
+<.header>
+  Propa {@propa.id}
+  <:subtitle>Apartment Details</:subtitle>
+  <:actions>
+    <.link patch={~p"/propas/#{@propa}/show/edit"} phx-click={JS.push_focus()}>
+      <.button>Edit propa</.button>
+    </.link>
+  </:actions>
+</.header>
+
+<.list>
+  <:item title="Name">{@propa.owner_name}</:item>
+  <:item title="Email">{@propa.owner_email}</:item>
+  <:item title="Phone">{@propa.owner_phone}</:item>
+  <:item title="Caretaker Name">{@propa.caretaker_name}</:item>
+  <:item title="Caretaker Email">{@propa.caretaker_email}</:item>
+  <:item title="Caretaker Phone">{@propa.caretaker_phone}</:item>
+  <:item title="Tenant Name">{@propa.tenant_name}</:item>   
+  <:item title="Tenant Email">{@propa.tenant_email}</:item>
+  <:item title="Tenant Phone">{@propa.tenant_phone}</:item>
+  <:item title="Property Type">{@propa.property_type}</:item>
+  <:item title="Apartment Name">{@propa.apartment_name}</:item>
+  <:item title="Number of Floors">{@propa.number_of_floors}</:item>
+  <:item title="Number of Rooms per Floor">{@propa.number_of_rooms_per_floor}</:item>
+  <:item title="Area">{@propa.area}</:item>
+  <:item title="Status of Rooms">{@propa.status_of_rooms}</:item>
+  <:item title="Location">{@propa.location}</:item>
+  <:item title="Price">{@propa.price}</:item>   
+  <:item title="Room Description">{@propa.room_desription}</:item>
+  <:item title="Room Type">{@propa.room_type}</:item>
+  <:item title="Roles">{@propa.roles}</:item>
+
+</.list>
+
+<.back navigate={~p"/propas"}>Back to propas</.back>
+
+<.modal :if={@live_action == :edit} id="propa-modal" show on_cancel={JS.patch(~p"/propas/#{@propa}")}>
+  <.live_component
+    module={CheiWeb.PropaLive.FormComponent}
+    id={@propa.id}
+    title={@page_title}
+    action={@live_action}
+    propa={@propa}
+    patch={~p"/propas/#{@propa}"}
+  />
+</.modal>

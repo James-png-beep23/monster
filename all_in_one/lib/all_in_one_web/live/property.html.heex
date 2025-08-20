@@ -1,0 +1,30 @@
+<.header>
+  Listing Properties
+  <:actions>
+    <.link patch={~p"/properties/new"}>
+      <.button>New Property</.button>
+    </.link>
+  </:actions>
+</.header>
+<%= "Live Action: #{inspect(@live_action)}" %>
+
+<.table
+  id="properties"
+  rows={@streams.properties}
+  row_click={fn {_id, property} -> JS.navigate(~p"/properties/#{property.id}") end}
+>
+  <:col :let={{_id, property}}>
+    <%= property.apartment_name %>
+  </:col>
+</.table>
+
+<.modal :if={@live_action in [:new, :edit]} id="property-modal" show on_cancel={JS.patch(~p"/properties")}>
+  <.live_component
+    module={AllInOneWeb.PropertyLive.FormComponent}
+    id={@property.id || :new}
+    title={@page_title}
+    action={@live_action}
+    property={@property}
+    patch={~p"/properties"}
+  />
+</.modal>

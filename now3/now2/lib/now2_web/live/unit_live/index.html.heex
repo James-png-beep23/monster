@@ -1,0 +1,31 @@
+<.table
+  id="units"
+  rows={@streams.unit}
+  row_click={fn {_id, unit} -> JS.navigate(~p"/units/#{unit}") end}
+>
+  <:col :let={{_id, unit}} label="Floor">
+    <%= if unit.apartment.floor, do: unit.apartment.floor.number, else: "No Floor" %>
+  </:col>
+
+  <:col :let={{_id, unit}} label="Number">
+    <%= unit.number %>
+  </:col>
+
+  <:action :let={{_id, unit}} label="Actions">
+    <div class="sr-only">
+      <.link navigate={~p"/units/#{unit}"}>Show</.link>
+    </div>
+    <.link patch={~p"/units/#{unit}/edit"}>Edit</.link>
+  </:action>
+
+  <:action :let={{id, unit}} label="Delete">
+    <.link
+      phx-click={JS.push("delete", value: %{id: unit.id}) |> hide("##{id}")}
+      data-confirm="Are you sure?"
+    >
+      Delete
+    </.link>
+  </:action>
+</.table>
+
+<.modal :if={@live_action in [:new, :edit]} id="unit-modal" show on_cancel={JS.patch(~p"/units")}> <.live_component module={Now2Web.UnitLive.FormComponent} id={@unit.id || :new} title={@page_title} action={@live_action} unit={@unit} patch={~p"/units"} /> </.modal>

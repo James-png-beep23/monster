@@ -1,0 +1,50 @@
+<%!-- <div>
+  <.form for={@form} phx-submit="save">
+    <div>
+      <.label for="name">Name</.label>
+      <.input field={@form[:name]} type="text" />
+    </div>
+
+    <div>
+      <.label for="location">Location</.label>
+      <.input field={@form[:location]} type="text" />
+    </div>
+
+    <.button>Save</.button>
+  </.form>
+</div>
+
+<div>  --%>
+
+ 
+
+  <%!-- <.form
+    for={@form}
+    id="apartment-form"
+    phx-submit="save"
+    phx-change="validate"
+    phx-target={@myself}
+  >
+    <.input field={@form[:name]} label="Name" />
+    <.input field={@form[:location]} label="location" />
+    <%!-- <.input field={@form[:status]} label="Status" type="select" options={["on_stock", "sold", "pending"]} /> --%>
+
+   <%!-- %> <.button class="mt-4">Save Item</.button>
+  </.form> --%>
+<%!-- </div> --%>
+
+<div>
+  <.form
+    for={@form}
+    id="apartment-form"
+    phx-submit="save"
+    phx-change="validate"
+    phx-target={@myself}
+  >
+    <.input field={@form[:name]} label="Name" />
+    <.input field={@form[:location]} label="Location" />
+    <.button class="mt-4">Save Item</.button>
+  </.form>
+
+  
+</div>

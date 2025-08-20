@@ -1,0 +1,51 @@
+<div>
+  <.simple_form
+    for={@form}
+    id="property-form"
+    phx-target={@myself}
+    phx-change="validate"
+    phx-submit="save"
+  >
+    <!-- Owner -->
+    <.input field={@form[:owner_name]} type="text" label="Owner Name" />
+    <.input field={@form[:owner_email]} type="email" label="Owner Email" />
+    <.input field={@form[:owner_phone]} type="text" label="Owner Phone" />
+
+    <!-- Caretaker -->
+    <.input field={@form[:caretaker_name]} type="text" label="Caretaker Name" />
+    <.input field={@form[:caretaker_email]} type="email" label="Caretaker Email" />
+    <.input field={@form[:caretaker_phone]} type="text" label="Caretaker Phone" />
+
+    <!-- Tenant -->
+    <.input field={@form[:tenant_name]} type="text" label="Tenant Name" />
+    <.input field={@form[:tenant_email]} type="email" label="Tenant Email" />
+    <.input field={@form[:tenant_phone]} type="text" label="Tenant Phone" />
+
+    <!-- Property details -->
+    <.input field={@form[:apartment_name]} type="text" label="Apartment Name" />
+    <.input field={@form[:property_type]} type="select" multiple label="Property Type"
+      options={["Apartment", "House", "Studio", "Office"]} />
+
+    <.input field={@form[:number_of_floors]} type="number" label="Number of Floors" />
+    <.input field={@form[:number_of_rooms_per_floor]} type="number" label="Rooms Per Floor" />
+    <.input field={@form[:area]} type="number" step="0.01" label="Area (sq. m)" />
+
+    <.input field={@form[:status_of_rooms]} type="select" multiple label="Status of Rooms"
+      options={["Available", "Occupied", "Reserved"]} />
+
+    <.input field={@form[:location]} type="text" label="Location" />
+    <.input field={@form[:price]} type="number" step="0.01" label="Price" />
+
+    <.input field={@form[:room_description]} type="textarea" label="Room Description" />
+
+    <.input field={@form[:room_type]} type="select" multiple label="Room Type"
+      options={["Single", "Double", "Suite"]} />
+
+    <.input field={@form[:roles]} type="select" multiple label="Roles"
+      options={["Owner", "Caretaker", "Tenant"]} />
+
+    <:actions>
+      <.button phx-disable-with="Saving...">Save Property</.button>
+    </:actions>
+  </.simple_form>
+</div>

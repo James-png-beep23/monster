@@ -1,0 +1,42 @@
+<.header>
+  Listing Propas
+  <:actions>
+    <.link patch={~p"/propas/new"}>
+      <.button>New Propa</.button>
+    </.link>
+  </:actions>
+</.header>
+
+<.table
+  id="propas"
+  rows={@streams.propas}
+  row_click={fn {_id, propa} -> JS.navigate(~p"/propas/#{propa}") end}
+>
+  <:col :let={{_id, propa}} label="Name">{propa.apartment_name}</:col>
+  <:action :let={{_id, propa}}>
+
+      <.link navigate={~p"/propas/#{propa}"}>Details</.link>
+  </:action>
+  <:action :let={{_id, propa}}>
+    <.link patch={~p"/propas/#{propa}/edit"}>Edit</.link>
+  </:action>
+  <:action :let={{id, propa}}>
+    <.link
+      phx-click={JS.push("delete", value: %{id: propa.id}) |> hide("##{id}")}
+      data-confirm="Are you sure?"
+    >
+      Delete
+    </.link>
+  </:action>
+</.table>
+
+<.modal :if={@live_action in [:new, :edit]} id="propa-modal" show on_cancel={JS.patch(~p"/propas")}>
+  <.live_component
+    module={CheiWeb.PropaLive.FormComponent}
+    id={@propa.id || :new}
+    title={@page_title}
+    action={@live_action}
+    propa={@propa}
+    patch={~p"/propas"}
+  />
+</.modal>

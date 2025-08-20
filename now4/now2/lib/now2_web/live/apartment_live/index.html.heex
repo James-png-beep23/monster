@@ -1,0 +1,39 @@
+<.link patch={~p"/apartments/new"}>
+  <.button>New Apartment</.button>
+</.link>
+<.link patch={~p"/floors/new"}>
+  <.button>New floor</.button>
+</.link>
+
+<.table
+  id="apartments"
+  rows={@streams.apartments}
+  row_click={fn {_id, apartment} -> JS.navigate(~p"/apartments/#{apartment.id}") end}
+>
+  <:col :let={{_id, apartment}} label="Name">{apartment.name}</:col>
+  <:col :let={{_id, apartment}} label="location">{apartment.location}</:col>
+  <:col :let={{_id, apartment}} label="type">{apartment.type}</:col>
+  <:action :let={{id, apartment}}>
+   
+      <.link navigate={~p"/apartments/#{apartment.id}"}>Show</.link>
+     
+    <.link patch={~p"/apartments/#{apartment.id}/edit"}>Edit</.link>
+    <.link
+      phx-click={JS.push("delete", value: %{id: apartment.id}) |> hide("##{id}")} 
+      data-confirm="Are you sure?"
+    >
+      Delete
+    </.link>
+  </:action>
+</.table>
+
+<.modal :if={@live_action in [:new, :edit]} id="apartment-modal" show on_cancel={JS.patch(~p"/apartments")}>
+  <.live_component
+    module={Now2Web.ApartmentLive.FormComponent}
+    id={@apartment.id || :new}
+    title={@page_title}
+    action={@live_action}
+    apartment={@apartment}
+    patch={~p"/apartments"}
+  />
+</.modal>
